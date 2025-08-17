@@ -13,6 +13,7 @@ export default function FuturisticPortfolio() {
   const [initialized, setInitialized] = useState(false);
   const [darkMode, setDarkMode] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
+    const [toggled, setToggled] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 3000);
@@ -328,101 +329,113 @@ export default function FuturisticPortfolio() {
 </section>
 
  <section
-  id="about"
-  className="relative py-24 px-6 text-center overflow-hidden text-white"
->
-  {/* Background Image Layer */}
-  <div
-    className="absolute inset-0 bg-cover bg-center z-0 animate-pan brightness-110 contrast-125"
-    style={{ backgroundImage: "url('/hero5.avif')" }}
-  />
-
-  {/* Dark Overlay */}
-  <div className="absolute inset-0 bg-black/30 backdrop-blur-sm z-0" />
-
-  {/* Section Title */}
-  <motion.h2
-    className="relative z-10 text-4xl md:text-5xl font-bold text-cyan-400 mb-12"
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.8 }}
-  >
-    About Me
-  </motion.h2>
-
-  {/* Main Content */}
-  <div className="relative z-10 max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center bg-white/5 p-8 rounded-3xl border border-cyan-600/30 shadow-[0_8px_32px_0_rgba(0,255,255,0.1)] backdrop-blur-sm">
-    
-    {/* Circular Hover Image */}
-    <div className="relative group w-98 h-140 mx-auto overflow-hidden border- border-4 border-cyan-500 shadow-2xl aspect-square">
-        <img
-        src="/Profile1.avif"
-        alt="Prince Okikiola"
-        className="w-full h-full object-cover transition-opacity duration-[2000ms] group-hover:opacity-0"
-      />
-      {/* Hover image */}
-      <img
-        src="/Profile.jpg"
-        alt="Prince Okikiola Hover"
-        className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-[2000ms] group-hover:opacity-100"
-      />
-    </div>
-
-    {/* Text Info */}
-    <motion.div
-      className="text-left"
-      initial={{ opacity: 0, x: 30 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.8 }}
+      id="about"
+      className="relative py-16 px-4 sm:px-6 md:py-24 text-center overflow-hidden text-white"
     >
-      <p className="text-zinc-300 leading-relaxed text-sm md:text-base mb-4">
-        Hello, I’m <span className="text-cyan-400 font-semibold">Prince Okikiola</span> — a futuristic developer, creative designer, and digital problem solver based in Nigeria.
-      </p>
+      {/* Background Image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center z-0 animate-pan brightness-110 contrast-125"
+        style={{ backgroundImage: "url('/hero5.avif')" }}
+      />
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm z-0" />
 
-      <p className="text-sm md:text-base text-zinc-400 mb-4">
-        With over 5 years of experience in building web and mobile apps, I specialize in crafting sleek, performance-driven user interfaces and full-stack applications.
-      </p>
+      {/* Title */}
+      <motion.h2
+        className="relative z-10 text-3xl sm:text-4xl md:text-5xl font-bold text-cyan-400 mb-10"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+      >
+        About Me
+      </motion.h2>
 
-      <p className="text-sm md:text-base text-zinc-400 mb-4">
-        I’m passionate about turning ideas into immersive digital products—from concept to launch—solving complex problems with clean code and precise design systems.
-      </p>
-
-      {/* Quick Facts */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        {[
-          { title: "Based In", content: "Nigeria, Remote-Friendly 🌍" },
-          { title: "Education", content: "Computer Science, Self-Taught & University" },
-          { title: "Languages", content: "English, Yoruba, HTML, JS, Dart" },
-          { title: "Availability", content: "Freelance & Remote Roles" },
-        ].map((fact, idx) => (
+      {/* Content */}
+      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center bg-white/5 p-6 sm:p-8 rounded-3xl border border-cyan-600/30 shadow-[0_8px_32px_0_rgba(0,255,255,0.1)] backdrop-blur-sm">
+        
+        {/* Click-to-Toggle Image */}
+        <div className="flex flex-col items-center">
           <div
-            key={idx}
-            className="bg-zinc-900/40 border border-zinc-700 p-4 rounded-xl text-sm text-zinc-300"
+            className="relative w-72 sm:w-80 md:w-96 aspect-square mx-auto overflow-hidden border-4 border-cyan-500 shadow-2xl rounded-full cursor-pointer"
+            onClick={() => setToggled(!toggled)}
           >
-            <h4 className="text-cyan-400 font-semibold mb-1">{fact.title}</h4>
-            <p>{fact.content}</p>
+            <img
+              src="/Profile1.avif"
+              alt="Prince Okikiola"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                toggled ? "opacity-0" : "opacity-100"
+              }`}
+            />
+            <img
+              src="/Profile.jpg"
+              alt="Prince Okikiola Toggled"
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                toggled ? "opacity-100" : "opacity-0"
+              }`}
+            />
           </div>
-        ))}
-      </div>
 
-      {/* Counters */}
-      <div className="mt-6 flex gap-6 flex-wrap">
-        <div className="text-center">
-          <h4 className="text-3xl text-cyan-300 font-bold">5+</h4>
-          <p className="text-sm text-zinc-400">Years Experience</p>
+          {/* Hint Text (only on mobile) */}
+          <p className="mt-3 text-xs text-cyan-300 sm:hidden animate-pulse">
+            👆 Tap to change photo
+          </p>
         </div>
-        <div className="text-center">
-          <h4 className="text-3xl text-cyan-300 font-bold">30+</h4>
-          <p className="text-sm text-zinc-400">Projects Completed</p>
-        </div>
-        <div className="text-center">
-          <h4 className="text-3xl text-cyan-300 font-bold">10+</h4>
-          <p className="text-sm text-zinc-400">Happy Clients</p>
-        </div>
+
+        {/* Text Info */}
+        <motion.div
+          className="text-left"
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+        >
+          <p className="text-zinc-300 leading-relaxed text-sm sm:text-base mb-4">
+            Hello, I’m <span className="text-cyan-400 font-semibold">Prince Okikiola</span> — a futuristic developer, creative designer, and digital problem solver based in Nigeria.
+          </p>
+
+          <p className="text-sm sm:text-base text-zinc-400 mb-4">
+            With over 5 years of experience in building web and mobile apps, I specialize in crafting sleek, performance-driven user interfaces and full-stack applications.
+          </p>
+
+          <p className="text-sm sm:text-base text-zinc-400 mb-6">
+            I’m passionate about turning ideas into immersive digital products—from concept to launch—solving complex problems with clean code and precise design systems.
+          </p>
+
+          {/* Quick Facts */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+            {[
+              { title: "Based In", content: "Nigeria, Remote-Friendly 🌍" },
+              { title: "Education", content: "Computer Science, Self-Taught & University" },
+              { title: "Languages", content: "English, Yoruba, HTML, JS, Dart" },
+              { title: "Availability", content: "Freelance & Remote Roles" },
+            ].map((fact, idx) => (
+              <div
+                key={idx}
+                className="bg-zinc-900/40 border border-zinc-700 p-4 rounded-xl text-sm text-zinc-300"
+              >
+                <h4 className="text-cyan-400 font-semibold mb-1">{fact.title}</h4>
+                <p>{fact.content}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Counters */}
+          <div className="mt-6 flex gap-6 flex-wrap">
+            <div className="text-center">
+              <h4 className="text-3xl text-cyan-300 font-bold">5+</h4>
+              <p className="text-sm text-zinc-400">Years Experience</p>
+            </div>
+            <div className="text-center">
+              <h4 className="text-3xl text-cyan-300 font-bold">30+</h4>
+              <p className="text-sm text-zinc-400">Projects Completed</p>
+            </div>
+            <div className="text-center">
+              <h4 className="text-3xl text-cyan-300 font-bold">10+</h4>
+              <p className="text-sm text-zinc-400">Happy Clients</p>
+            </div>
+          </div>
+        </motion.div>
       </div>
-    </motion.div>
-  </div>
-</section>
+    </section>
+
 
 
 
